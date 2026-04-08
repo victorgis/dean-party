@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Millennial's Party | 1999</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f4e4bc 0%, #e8d5a8 100%);
+            font-family: 'Courier New', Courier, monospace;
+            color: #333;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #800020 0%, #a00030 100%);
+            color: white;
+            padding: 60px 20px;
+            box-shadow: 0 10px 30px rgba(128, 0, 32, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '🎉';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            top: -20px;
+            right: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: -30px auto 40px;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flyer-wrapper {
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .flyer {
+            margin-top: 20px;
+            width: 100%;
+            border: 8px solid #800020;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(128, 0, 32, 0.4), 
+                        15px 15px 0px #d4af37;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .flyer:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(128, 0, 32, 0.5), 
+                        20px 20px 0px #d4af37;
+        }
+
+        .price-box {
+            background: white;
+            padding: 40px 30px;
+            margin: 30px 0;
+            border: 3px dashed #800020;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .price-box h2 {
+            color: #800020;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #f4e4bc;
+        }
+
+        .info-row:last-of-type {
+            border-bottom: 2px solid #d4af37;
+            margin-bottom: 20px;
+        }
+
+        .info-label {
+            font-weight: bold;
+            color: #800020;
+        }
+
+        .info-value {
+            text-align: right;
+        }
+
+        .pricing {
+            margin: 30px 0;
+        }
+
+        .price-item {
+            background: #f4e4bc;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            border-left: 5px solid #d4af37;
+            transition: transform 0.2s ease;
+        }
+
+        .price-item:hover {
+            transform: translateX(5px);
+        }
+
+        .price-item strong {
+            color: #800020;
+            font-size: 1.3rem;
+        }
+
+        .promo {
+            background: linear-gradient(135deg, #800020, #a00030);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 5px solid #d4af37;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(128, 0, 32, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .promo strong {
+            color: #d4af37;
+            font-size: 1.3rem;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #d4af37, #f0c850);
+            color: #800020;
+            padding: 20px 40px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border-radius: 10px;
+            display: inline-block;
+            transition: all 0.3s ease;
+            border: 3px solid #800020;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: left 0.5s ease;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #800020, #a00030);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(128, 0, 32, 0.4);
+        }
+
+        .btn-primary {
+            border: 3px solid #800020;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #800020, #a00030);
+            color: white;
+            border: 3px solid #d4af37;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #d4af37, #f0c850);
+            color: #800020;
+        }
+
+        .disclaimer {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            border-left: 3px solid #800020;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: #800020;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        @media (max-width: 600px) {
+            .hero {
+                padding: 40px 15px;
+            }
+
+            .price-box {
+                padding: 30px 20px;
+            }
+
+            .info-row {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+
+            .info-value {
+                text-align: left;
+            }
+
+            .btn {
+                padding: 18px 30px;
+                font-size: 1rem;
+            }
+
+            .flyer {
+                box-shadow: 0 10px 30px rgba(128, 0, 32, 0.3), 
+                            10px 10px 0px #d4af37;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hero">
+        <h1>THE MILLENNIAL'S PARTY</h1>
+        <p>WITH UNCLE DEAN</p>
+    </div>
+
+    <div class="container">
+        <div class="flyer-wrapper">
+            <img src="./assets/dean.jpeg" alt="Uncle Dean's Millennial Party Flyer" class="flyer">
+        </div>
+
+        <div class="price-box">
+            <h2>🎊 LET'S PARTY LIKE IT'S 1999 🎊</h2>
+            
+            <div class="info-row">
+                <span class="info-label">📍 VENUE:</span>
+                <span class="info-value">Watbridge Club, Uyo</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">📅 DATE:</span>
+                <span class="info-value">17th April, 2026</span>
+            </div>
+            
+            <div class="info-row">
+                <span class="info-label">🕗 TIME:</span>
+                <span class="info-value">8:00 PM</span>
+            </div>
+
+            <div class="pricing">
+                <div class="price-item">
+                    <div>Single Ticket: <strong>₦8,000</strong></div>
+                </div>
+            </div>
+
+            <div class="promo">
+                🔥 <strong>SQUAD DEAL:</strong> 3 Tickets for ₦15,000<br>
+                <small>(Save ₦9,000!)</small>
+            </div>
+            
+            <div class="btn-container">
+                <a href="https://paystack.shop/pay/6wqdglbc16" class="btn btn-primary">
+                    🎫 GET SINGLE TICKET (₦8,000)
+                </a>
+                <a href="https://paystack.shop/pay/wczq6hiap-" class="btn btn-secondary">
+                    🎉 GET SQUAD DEAL (₦15,000)
+                </a>
+            </div>
+        </div>
+
+        <div class="disclaimer">
+            <strong>⚠️ Important:</strong> Strictly for Millennials (Birth years 1981-1996). Valid ID required at entry.
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>See you on the dance floor! 💃🕺</p>
+    </div>
+
+</body>
+</html>
